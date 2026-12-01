@@ -12,11 +12,6 @@ fonts:
   sans: Noto Sans TC
   mono: JetBrains Mono
   weights: '400,500,600,700,800,900'
-drawings:
-  enabled: false
-download: false
-selectable: false
-presenter: true
 ---
 
 <div class="s cover">
