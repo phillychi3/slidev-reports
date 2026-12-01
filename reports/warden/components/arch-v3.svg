@@ -69,8 +69,9 @@
 <path d="M718 560H842" fill="none" stroke="#7c8aa0" stroke-width="2" marker-end="url(#ag)"/><text x="780" y="550" class="al" fill="#7c8aa0" text-anchor="middle">轉送</text>
 <path d="M624 720H607V222H740" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aw)"/><text x="614" y="668" class="al" fill="#cbd5e1" text-anchor="start">憑證只交給閘道</text>
 <path d="M946 440H955V720H938" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aam)"/><text x="950" y="672" class="al" fill="#f59e0b" text-anchor="end">高風險</text>
-<path d="M818 200H1073" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#agr)"/><text x="902" y="190" class="al" fill="#34d399" text-anchor="middle">通過 → 放行＋注入憑證</text>
-<path d="M1115 286V340" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#agr)"/>
+<path d="M818 200H1073" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#agr)"/><text x="930" y="192" class="al" fill="#34d399" text-anchor="middle">放行：執行程式（不含憑證）</text>
+<path d="M818 226H1040V380H1075" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#agr)"/><text x="880" y="246" class="al" fill="#34d399" text-anchor="middle">放行＋附加憑證</text>
+<path d="M1115 164V140H800V162" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aw)"/><text x="958" y="133" class="al" fill="#cbd5e1" text-anchor="middle">沙箱的對外連線也只能回閘道</text>
 <path d="M1153 380H1308" fill="none" stroke="#60a5fa" stroke-width="2" marker-end="url(#ab)"/><text x="1230" y="370" class="al" fill="#60a5fa" text-anchor="middle">MCP</text>
 <path d="M1153 185H1205V500H1115V520" fill="none" stroke="#7c8aa0" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ag)"/><text x="1198" y="490" class="al" fill="#7c8aa0" text-anchor="end">程式產出</text>
 <path d="M1153 560H1308" fill="none" stroke="#60a5fa" stroke-width="2" marker-end="url(#ab)"/><text x="1230" y="550" class="al" fill="#60a5fa" text-anchor="middle">PR / 部署</text>
@@ -90,6 +91,8 @@
  <circle r="4" fill="#60a5fa"><animateMotion dur="3.6s" begin=".4s" repeatCount="indefinite" path="M148 560H205V665H585V202H738"/></circle>
  <circle r="4" fill="#60a5fa"><animateMotion dur="1.6s" repeatCount="indefinite" path="M528 560H642"/></circle>
  <circle r="4.5" fill="#34d399"><animateMotion dur="1.6s" repeatCount="indefinite" path="M818 200H1073"/></circle>
+ <circle r="4" fill="#34d399"><animateMotion dur="2.2s" begin=".5s" repeatCount="indefinite" path="M818 226H1040V380H1075"/></circle>
+ <circle r="3" fill="#cbd5e1"><animateMotion dur="2.6s" repeatCount="indefinite" path="M1115 164V140H800V162"/></circle>
  <circle r="4" fill="#34d399"><animateMotion dur="1.4s" repeatCount="indefinite" path="M1153 380H1308"/></circle>
  <circle r="4" fill="#f59e0b"><animateMotion dur="2.4s" repeatCount="indefinite" path="M946 440H955V720H938"/></circle>
  <circle r="4" fill="#f2a93b"><animateMotion dur="2.2s" repeatCount="indefinite" path="M1077 576H975V400H948"/></circle>
