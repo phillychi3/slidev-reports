@@ -134,7 +134,14 @@ clicks: 4
 結果就是：Agent 只能做無關緊要的事，永遠停在 PoC。
 -->
 
+---
+clicks: 5
+---
 
+<div class="s" style="padding-top:40px">
+  <div class="kick">ARCHITECTURE · 平台架構</div>
+  <ArchTour :step="$clicks" />
+</div>
 
 <!--
 這是完整架構。左邊是兩種 Agent：在 WARDEN 平台上執行的，和客戶既有的外部 Agent；中間是 AI Control Tower；右邊是隔離執行與企業系統；下面是管理後台和獨立稽核。
