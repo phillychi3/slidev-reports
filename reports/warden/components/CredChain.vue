@@ -17,7 +17,7 @@ const blocks = [
         <div class="nd"><Ico name="graph" :size="24" color="#ff9f5a" /><b>Agent</b></div>
         <div class="ar"><span class="mono tkn">handle · tk_8812</span></div>
         <div class="nd hero"><Ico name="shield" :size="24" color="#7cc4ff" /><b>工具呼叫閘道</b></div>
-        <div class="ar g"><span class="mono tkn g">注入真正的憑證</span></div>
+        <div class="ar g"><span class="mono tkn g">附上真正的憑證</span></div>
         <div class="nd"><Ico name="db" :size="24" color="#8a9bb0" /><b>企業系統</b></div>
       </div>
       <div class="lf">Agent 被注入、被誘導，<br>也交不出它從沒拿過的東西。</div>

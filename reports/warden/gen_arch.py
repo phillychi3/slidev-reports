@@ -1,5 +1,8 @@
-import re, json
-old = open('/home/claude/old.svg').read()
+import re, json, os
+
+# 從舊版架構圖取用真實 icon；stroke icon 來自 components/icons.js 匯出的 icons.json
+HERE = os.path.dirname(os.path.abspath(__file__))
+old = open(os.path.join(HERE, 'arch-src', 'legacy-arch.svg'), encoding='utf-8').read()
 defs = old[old.index('<defs>'):old.index('</defs>') + 7]
 defs = defs.replace('</defs>', '''<marker id="aam" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker>
  <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#cbd5e1"/></marker>
@@ -22,7 +25,7 @@ def real(lab, cx, cy):
     return f'<g transform="translate({cx - ox:g},{cy - oy:g})">{ic}</g>'
 
 # simple stroke icons (24-box) for parts the old diagram did not have
-STROKE = json.load(open('/home/claude/tools/icons.json'))
+STROKE = json.load(open(os.path.join(HERE, 'arch-src', 'icons.json'), encoding='utf-8'))
 def stroke(name, cx, cy, color):
     return (f'<g transform="translate({cx},{cy}) scale(1.5)" fill="none" stroke="{color}" stroke-width="1.45" '
             f'stroke-linecap="round" stroke-linejoin="round"><path d="{STROKE[name]}"/></g>')
@@ -93,8 +96,9 @@ A = [
     arrow('M718 560H842', 'g', label='轉送', lx=780, ly=550),
     arrow('M624 720H607V222H740', 'w', dash=True, label='憑證只交給閘道', lx=614, ly=668, anchor='start'),
     arrow('M946 440H955V720H938', 'am', dash=True, label='高風險', lx=950, ly=672, anchor='end'),
-    arrow('M818 200H1073', 'gr', label='通過 → 放行＋注入憑證', lx=902, ly=190),
-    arrow('M1115 286V340', 'gr'),
+    arrow('M818 200H1073', 'gr', label='放行：執行程式（不含憑證）', lx=930, ly=192),
+    arrow('M818 226H1040V380H1075', 'gr', label='放行＋附加憑證', lx=880, ly=246),
+    arrow('M1115 164V140H800V162', 'w', dash=True, label='沙箱的對外連線也只能回閘道', lx=958, ly=133),
     arrow('M1153 380H1308', 'b', label='MCP', lx=1230, ly=370),
     arrow('M1153 185H1205V500H1115V520', 'g', dash=True, label='程式產出', lx=1198, ly=490, anchor='end'),
     arrow('M1153 560H1308', 'b', label='PR / 部署', lx=1230, ly=550),
@@ -117,6 +121,8 @@ PART = """<g class="particles">
  <circle r="4" fill="#60a5fa"><animateMotion dur="3.6s" begin=".4s" repeatCount="indefinite" path="M148 560H205V665H585V202H738"/></circle>
  <circle r="4" fill="#60a5fa"><animateMotion dur="1.6s" repeatCount="indefinite" path="M528 560H642"/></circle>
  <circle r="4.5" fill="#34d399"><animateMotion dur="1.6s" repeatCount="indefinite" path="M818 200H1073"/></circle>
+ <circle r="4" fill="#34d399"><animateMotion dur="2.2s" begin=".5s" repeatCount="indefinite" path="M818 226H1040V380H1075"/></circle>
+ <circle r="3" fill="#cbd5e1"><animateMotion dur="2.6s" repeatCount="indefinite" path="M1115 164V140H800V162"/></circle>
  <circle r="4" fill="#34d399"><animateMotion dur="1.4s" repeatCount="indefinite" path="M1153 380H1308"/></circle>
  <circle r="4" fill="#f59e0b"><animateMotion dur="2.4s" repeatCount="indefinite" path="M946 440H955V720H938"/></circle>
  <circle r="4" fill="#f2a93b"><animateMotion dur="2.2s" repeatCount="indefinite" path="M1077 576H975V400H948"/></circle>
@@ -168,5 +174,5 @@ P.append('\n'.join(N))
 
 svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1084" viewBox="40 40 1540 1084">\n'
        + defs + '\n' + '\n'.join(P) + '\n</svg>\n')
-open('/home/claude/warden/components/arch-v3.svg', 'w').write(svg)
+open(os.path.join(HERE, 'components', 'arch-v3.svg'), 'w', encoding='utf-8').write(svg)
 print('ok', len(svg))

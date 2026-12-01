@@ -6,7 +6,7 @@ const gates = [
   { i: 'doc', t: '信任標記', d: '觸發這個動作的內容可信嗎', a: 'ok', b: 'flag' },
   { i: 'flow', t: '計畫一致性', d: '在已核准的計畫裡嗎', a: 'ok', b: 'flag' },
   { i: 'rules', t: '判斷', d: 'L1 規則先決 · 灰區交 L2 / L3', a: 'ok', b: 'stop' },
-  { i: 'key', t: '注入憑證', d: 'Agent 全程看不到金鑰', a: 'ok', b: null },
+  { i: 'key', t: '附加憑證', d: '只附在送往目標系統的請求上', a: 'ok', b: null },
   { i: 'replay', t: '冪等去重', d: '重試也只執行一次', a: 'ok', b: null },
 ]
 const X0 = 200, DX = 150
