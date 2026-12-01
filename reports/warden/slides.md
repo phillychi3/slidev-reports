@@ -16,6 +16,7 @@ drawings:
   enabled: false
 download: false
 selectable: false
+presenter: true
 ---
 
 <div class="s cover">
