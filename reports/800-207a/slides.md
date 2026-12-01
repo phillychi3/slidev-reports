@@ -64,6 +64,37 @@ class: compact
 -->
 
 ---
+class: dense
+---
+
+# zt-system 在 800-207A 裡是什麼
+
+<div class="mt-4">
+
+|  | 800-207A 的做法 | 本專案 |  |
+|---|---|---|---|
+| 服務層 PEP | 每個服務的 sidecar：mTLS、SPIFFE 身分、服務授權 | Envoy sidecar（Cloud Service Mesh） | <span class="st done">相同</span> |
+| 使用者情境的 PEP | gateway／sidecar 以 `ext_authz` 呼叫 PDP | 自寫 Go PEP，使用者流量都先經過它 | <span class="st part">不同</span> |
+| 使用者授權決策 | 每個 PEP 各自問 PDP | Go PEP 問一次 PA → PE 並簽發聲明；資源端 sidecar 只驗聲明 | <span class="st part">不同</span> |
+| zt-system 的角色 | PDP（外部授權服務） | PDP（PA＋PE）＋一個集中的 PEP | <span class="st part">不同</span> |
+
+</div>
+
+<div v-click class="zt-caption mt-6">
+<b>服務層照 800-207A；使用者存取採 800-207 的 resource portal 模型（§3.2.3）</b>，<br/>
+目的是讓 PEP、PA、PE 的分工與資料交換看得到。照 800-207A，zt-system 可以收成一個 <code>ext_authz</code> 決策服務。
+</div>
+
+<!--
+（約 40 秒）
+剛剛圖上的 zt-system，在 800-207A 裡要怎麼對應？先講一個常被搞混的地方：「PEP 放在 sidecar」是 800-207A 的說法，800-207 只定義 PEP、PA、PE 這些角色，沒有規定要怎麼部署。
+服務這一層我們是照 800-207A 做的，每個服務旁邊的 sidecar 就是 PEP，負責 mTLS、服務身分和授權。
+使用者存取這條路就不一樣了。800-207A 的做法是讓 gateway 或 sidecar 直接去問 PDP；我們是所有使用者流量先經過自己寫的 Go PEP，由它問 PA、PE，再簽一張聲明往後送，資源端只檢查這張聲明。所以 zt-system 其實是 PDP，再加上一個集中的 PEP。
+
+[click] 結論是：服務層照 800-207A，使用者存取用的是 800-207 的 resource portal 模型。這樣做是為了讓 PEP、PA、PE 的分工看得到。如果完全照 800-207A，zt-system 可以收成一個 ext_authz 決策服務。
+-->
+
+---
 clicks: 4
 class: compact
 ---
