@@ -1,0 +1,1 @@
+var e=`/ble-attendance/assets/layout-blackboard-DYaoy2i9.png`,t=`/ble-attendance/assets/layout-center-ClobTJns.png`;export{e as n,t};
