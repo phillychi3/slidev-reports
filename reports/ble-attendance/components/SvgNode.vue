@@ -40,10 +40,11 @@ defineProps<{
 <style scoped>
 .box {
   /* 不透明底色：跨在網段邊界上的節點不會被網段虛線穿過 */
-  fill: color-mix(in srgb, var(--c) 14%, var(--zt-bg));
+  fill: color-mix(in srgb, var(--c) 10%, var(--zt-bg));
   stroke: var(--c);
+  stroke-opacity: 0.45;
   stroke-width: 1.5;
-  transition: fill 0.35s, stroke-width 0.35s;
+  transition: fill 0.35s, stroke-width 0.35s, stroke-opacity 0.35s;
 }
 
 .label {
@@ -72,8 +73,9 @@ defineProps<{
 }
 
 .active .box {
-  fill: color-mix(in srgb, var(--c) 30%, var(--zt-bg));
-  stroke-width: 3;
+  fill: color-mix(in srgb, var(--c) 24%, var(--zt-bg));
+  stroke-opacity: 1;
+  stroke-width: 2;
 }
 
 .dim {

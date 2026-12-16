@@ -1,28 +1,88 @@
 :root {
-  --zt-bg: #ffffff;
-  --zt-fg: #1f2937;
-  --zt-muted: #6b7280;
-  --zt-line: #9ca3af;
-  --zt-teacher: #d97706;
-  --zt-student: #0284c7;
-  --zt-cloud: #7c3aed;
-  --zt-allow: #16a34a;
-  --zt-deny: #e11d48;
-}
-
-html.dark {
   --zt-bg: #121212;
-  --zt-fg: #e5e7eb;
-  --zt-muted: #9ca3af;
-  --zt-line: #6b7280;
-  --zt-teacher: #fbbf24;
-  --zt-student: #38bdf8;
-  --zt-cloud: #a78bfa;
-  --zt-allow: #4ade80;
-  --zt-deny: #fb7185;
+  --zt-fg: rgb(255 255 255 / 92%);
+  --zt-muted: rgb(255 255 255 / 55%);
+  --zt-line: rgb(255 255 255 / 45%);
+  --zt-teacher: #fcd34d;
+  --zt-student: #7dd3fc;
+  --zt-cloud: #c4b5fd;
+  --zt-allow: #86efac;
+  --zt-deny: #fda4af;
+  --slidev-code-background: #16161680 !important;
 }
 
-/* SVG 圖表共用 */
+html,
+body,
+#app {
+  background: var(--zt-bg);
+}
+
+.slidev-layout {
+  color: var(--zt-fg);
+  line-height: 1.55;
+}
+
+.slidev-layout h1 {
+  color: #fff;
+  font-weight: 400;
+}
+
+.slidev-layout h1 + p {
+  margin-top: 0;
+}
+
+/* 點擊出現：淡入＋模糊＋上移 */
+.slidev-vclick-target {
+  transition:
+    opacity 500ms ease,
+    filter 500ms ease,
+    color 300ms ease,
+    translate 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  translate: 0 0;
+}
+
+.slidev-vclick-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slidev-vclick-hidden:not(.slidev-vclick-anim-none) {
+  filter: blur(6px);
+  translate: 0 1.5rem;
+}
+
+/* 換頁：淡出＋模糊 */
+.fade-out-leave-active {
+  transition:
+    opacity calc(var(--slidev-transition-duration) * 0.6) ease-out,
+    filter 300ms ease,
+    transform 400ms ease;
+}
+
+.fade-out-enter-active {
+  transition:
+    opacity calc(var(--slidev-transition-duration) * 0.8) ease-in,
+    filter 300ms ease,
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--slidev-transition-duration) * 0.6);
+}
+
+.fade-out-enter-from,
+.fade-out-leave-to {
+  opacity: 0;
+  filter: blur(9px);
+  transform: translateY(0.6rem) scale(0.99);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slidev-vclick-target,
+  .fade-out-enter-active,
+  .fade-out-leave-active {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* SVG 流程圖（BleFlow / SvgNode 共用） */
 .zt-svg {
   width: 100%;
   height: auto;
@@ -45,8 +105,8 @@ html.dark {
   fill: none;
   stroke: var(--zt-line);
   stroke-width: 2;
-  opacity: 0.25;
-  transition: opacity 0.4s, stroke 0.4s;
+  opacity: 0.3;
+  transition: opacity 0.4s;
 }
 
 .zt-svg .edge.on {
@@ -65,7 +125,7 @@ html.dark {
   fill: none;
   stroke: var(--zt-line);
   stroke-dasharray: 4 4;
-  opacity: 0.6;
+  opacity: 0.35;
 }
 
 .zt-svg .zone-label {
@@ -75,108 +135,11 @@ html.dark {
 }
 
 .zt-fade {
-  transition: opacity 0.45s ease, transform 0.45s ease;
+  transition: opacity 0.45s ease, filter 0.45s ease;
 }
 
 .zt-hidden {
   opacity: 0 !important;
+  filter: blur(4px);
   pointer-events: none;
-}
-
-.zt-caption {
-  font-size: 0.95rem;
-  color: var(--zt-muted);
-}
-
-.zt-caption b {
-  color: var(--zt-fg);
-}
-
-/* 圖表頁：縮小標題，把空間留給圖 */
-.slidev-layout.compact h1 {
-  font-size: 1.8rem;
-  line-height: 2.2rem;
-  margin-bottom: 0.4rem;
-}
-
-.slidev-layout.compact h1 + p {
-  margin-top: 0;
-}
-
-/* 細項表格頁 */
-.slidev-layout.dense table,
-.slidev-layout.dense th,
-.slidev-layout.dense td {
-  font-size: 0.78rem !important;
-  line-height: 1.35 !important;
-}
-
-.slidev-layout.dense th,
-.slidev-layout.dense td {
-  padding: 0.32rem 0.55rem !important;
-}
-
-/* 論文原圖：白底圖放在深色背景上，加一張卡片 */
-.paper-fig {
-  background: #fff;
-  border-radius: 10px;
-  padding: 6px;
-}
-
-.paper-fig img {
-  width: 100%;
-  display: block;
-}
-
-.fig-cap {
-  font-size: 0.72rem;
-  color: var(--zt-muted);
-  margin-top: 0.3rem;
-  text-align: center;
-}
-
-/* 重點數字卡 */
-.stat {
-  border: 1px solid color-mix(in srgb, var(--c, var(--zt-line)) 60%, transparent);
-  background: color-mix(in srgb, var(--c, var(--zt-line)) 10%, transparent);
-  border-radius: 12px;
-  padding: 0.7rem 1rem;
-}
-
-.stat .num {
-  font-size: 2rem;
-  font-weight: 800;
-  line-height: 1.1;
-  color: var(--c, var(--zt-fg));
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-}
-
-.stat .lbl {
-  font-size: 0.8rem;
-  color: var(--zt-muted);
-}
-
-.note-box {
-  border-left: 3px solid var(--zt-teacher);
-  padding: 0.35rem 0.8rem;
-  font-size: 0.82rem;
-  color: var(--zt-muted);
-  background: color-mix(in srgb, var(--zt-teacher) 8%, transparent);
-  border-radius: 0 8px 8px 0;
-}
-
-.note-box b {
-  color: var(--zt-fg);
-}
-
-.ok {
-  color: var(--zt-allow);
-}
-
-.ng {
-  color: var(--zt-deny);
-}
-
-.mono {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
 }
