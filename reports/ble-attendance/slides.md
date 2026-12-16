@@ -288,40 +288,44 @@ class: compact
 
 # 實驗二結果：擺放位置決定能不能分得開
 
-<div grid="~ cols-[4fr_1fr] gap-4" class="mt-1 items-center">
+<div grid="~ cols-2 gap-5" class="mt-2">
 <div>
-  <ThresholdChart :step="$clicks" />
+  <RoomRssi :case="1" :show-errors="$clicks >= 1" />
+  <div class="fig-cap">Case 1　教師靠近黑板（Fig. 14）</div>
 </div>
-<div class="text-sm leading-relaxed">
-
-<div :class="$clicks <= 1 ? '' : 'opacity-40'">
-
-**放黑板旁**<br><span class="opacity-70">室內 −91 ~ −71<br>室外 −94 ~ −87</span><br><span class="ng">範圍重疊</span>
-
-</div>
-
-<div v-click="2" class="mt-4">
-
-**放中央**<br><span class="opacity-70">室內 −80 ~ −47<br>室外 −98 ~ −93</span><br><span class="ok">完全分開</span>
-
-</div>
+<div class="zt-fade" :class="{ 'zt-hidden': $clicks < 2 }">
+  <RoomRssi :case="2" />
+  <div class="fig-cap">Case 2　教師在教室中央（Fig. 15）</div>
 </div>
 </div>
 
-<div class="fig-cap">資料：論文 Fig. 14（黑板）、Fig. 15（中央），每點為 5 次量測平均</div>
+<div grid="~ cols-[1.1fr_1fr_1fr] gap-4" class="mt-2 text-sm items-start">
+<div class="opacity-80">
+<span class="ok font-bold">━ 實線</span> RSSI ≥ −90 dBm → 判為室內<br>
+<span class="ng font-bold">┅ 虛線</span> RSSI &lt; −90 dBm → 判為室外<br>
+<span style="color:#ea580c" class="font-bold">○</span> 判錯的裝置
+</div>
+<div v-click="1">
+<b>放黑板旁</b>：室外的黑 <span class="mono">−87</span> 比室內的棕 <span class="mono">−91</span> 還強<br><span class="ng">→ 室內外重疊，8 台錯 2 台</span>
+</div>
+<div v-click="3">
+<b>放中央</b>：室內最弱 <span class="mono">−80</span>，室外最強 <span class="mono">−93</span><br><span class="ok">→ 中間隔 13 dB，8 台全對</span>
+</div>
+</div>
 
 <!--
 （約 75 秒）
-這張是整篇最重要的結果。我把論文兩張表的數字畫在同一條數線上，右邊比較強、左邊比較弱，上面一排是室內、下面一排是室外。
+這張是整篇最重要的結果。底圖就是論文的教室配置圖，位置沒有動。我從老師的手機拉一條直線到每台學生裝置，線的長短就是實際距離，旁邊標的是量到的 RSSI。
+綠色實線代表 −90 以上、會被判成在教室裡；紅色虛線代表低於 −90、會被判成在外面。
 
-先看老師放黑板旁邊。室內最弱的是 −91，室外最強的是 −87。
+先看老師放黑板旁邊。下面兩台在門外，黑色離老師只有 4 公尺；教室最右邊的棕色在裡面，但離老師 9 公尺。
 
-[click] 加上 −90 的門檻就看得出問題：棕色那台在教室裡，但離老師 9 公尺，只有 −91，會被拒絕；黑色那台在門外，可是離老師只有 4 公尺，有 −87，反而會被接受。
-重點是：室外最強比室內最弱還強，所以不管門檻設在哪，這兩台至少會錯一台。
+[click] 結果黑色量到 −87，比 −90 強，被當成在教室裡；棕色只有 −91，反而被拒絕。
+重點是：室外最強的訊號比室內最弱的還強，所以不管門檻設在哪，這兩台至少會錯一台。
 
-[click] 把老師手機搬到中央，室內最弱變成 −80，室外最強是 −93。
+[click] 把老師手機搬到中央，跟每台室內裝置的距離都變短，最遠的室內只剩 4.8 公尺；門外兩台反而變遠，大約 7 公尺。
 
-[click] 中間空出 13 dB 的間隔，−90 剛好落在裡面，八個位置全部分對。
+[click] 室內最弱變成 −80，室外最強是 −93，中間空出 13 dB，−90 剛好落在裡面，八台全部分對。
 所以作者的結論是：門檻本身不是重點，老師手機放哪裡才是關鍵。
 -->
 
