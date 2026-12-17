@@ -9,7 +9,7 @@ type Range = [number, number]
 const { currentSlideRoute } = useNav()
 const fm = computed(() => (currentSlideRoute.value.meta?.slide as any)?.frontmatter || {})
 const area = computed(() => String(fm.value.glow || 'full'))
-const opacity = computed(() => +(fm.value.glowOpacity ?? 0.35))
+const opacity = computed(() => +(fm.value.glowOpacity ?? 0.2))
 const seed = computed(() => String(fm.value.glowSeed ?? 'ble'))
 
 // mulberry32：固定種子的亂數，讓同一頁每次光暈都一樣
